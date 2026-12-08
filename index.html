@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berlin Travel Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="dashboard"><span class="brand-mark">B</span> Berlin Travel Journal</a>
+    <nav id="nav">
+      <button class="nav-link active" data-page="dashboard">Overview</button>
+      <button class="nav-link" data-page="places">Places</button>
+      <button class="nav-link" data-page="map">Map</button>
+      <button class="nav-link" data-page="memories">Memories</button>
+    </nav>
+    <button class="primary small" id="addMemoryTop">＋ Add memory</button>
+  </header>
+
+  <main>
+    <section id="dashboard" class="page active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR CITY, YOUR STORY</p>
+          <h1>Discover Berlin.<br><em>Keep every memory.</em></h1>
+          <p class="hero-text">A little place to collect the streets you wander, the places you find and the moments you want to remember.</p>
+          <button class="primary" data-goto="places">Explore my places <span>→</span></button>
+        </div>
+        <div class="hero-photo"><span class="photo-label">BERLIN · GERMANY</span></div>
+      </div>
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR JOURNAL</p><h2>Your Berlin story</h2></div>
+        <button class="text-button" data-goto="memories">See all memories →</button>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon">⌖</span><strong id="visitedCount">0</strong><span>Places visited</span></article>
+        <article class="stat-card"><span class="stat-icon">♡</span><strong id="memoryCount">0</strong><span>Memories saved</span></article>
+        <article class="stat-card"><span class="stat-icon">☆</span><strong id="photoCount">0</strong><span>Photos added</span></article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">START EXPLORING</p><h2>Berlin highlights</h2></div></div>
+      <div id="highlightGrid" class="place-grid"></div>
+      <div class="section-heading"><div><p class="eyebrow">RECENT MOMENTS</p><h2>Latest memories</h2></div></div>
+      <div id="recentMemories" class="memory-list"></div>
+    </section>
+
+    <section id="places" class="page">
+      <div class="page-title"><div><p class="eyebrow">YOUR BERLIN GUIDE</p><h1>Places & discoveries</h1><p>Keep track of the places you visit and the ones still on your list.</p></div><button class="primary" id="addPlace">＋ Add a place</button></div>
+      <div class="filter-row"><input id="placeSearch" placeholder="Search places..." /><select id="placeFilter"><option value="all">All places</option><option value="visited">Visited</option><option value="saved">Want to visit</option></select></div>
+      <div id="placesGrid" class="place-grid"></div>
+    </section>
+
+    <section id="map" class="page">
+      <div class="page-title"><div><p class="eyebrow">FIND YOUR WAY</p><h1>My Berlin map</h1><p>Your saved places, all in one view.</p></div></div>
+      <div id="mapCanvas"></div>
+      <p class="map-note">Map data © OpenStreetMap contributors. Pins show suggested locations; update them with your own notes as you explore.</p>
+    </section>
+
+    <section id="memories" class="page">
+      <div class="page-title"><div><p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p><h1>My memories</h1><p>Photos, notes and stories from your time in Berlin.</p></div><button class="primary" id="addMemory">＋ Add memory</button></div>
+      <div id="memoryGrid" class="memory-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="placeDialog">
+    <form method="dialog" id="placeForm">
+      <div class="dialog-head"><div><p class="eyebrow">ADD TO YOUR MAP</p><h2 id="placeDialogTitle">Add a place</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="placeId">
+      <label>Place name<input id="placeName" required placeholder="e.g. Brandenburg Gate"></label>
+      <label>Address<input id="placeAddress" placeholder="Street or area in Berlin"></label>
+      <label>Category<select id="placeCategory"><option>Landmark</option><option>Museum</option><option>Park</option><option>Food & drink</option><option>Shopping</option><option>Neighbourhood</option><option>Other</option></select></label>
+      <label>Personal notes<textarea id="placeNotes" rows="3" placeholder="What would you like to remember?"></textarea></label>
+      <label class="check"><input type="checkbox" id="placeVisited"> I have visited this place</label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelPlace">Cancel</button><button class="primary" type="submit">Save place</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="memoryDialog">
+    <form method="dialog" id="memoryForm">
+      <div class="dialog-head"><div><p class="eyebrow">SAVE A MOMENT</p><h2>Add a memory</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+      <label>Title<input id="memoryTitle" required placeholder="A lovely afternoon in Mitte"></label>
+      <label>Date<input id="memoryDate" type="date"></label>
+      <label>Your story<textarea id="memoryText" rows="4" placeholder="Write down what happened..."></textarea></label>
+      <label>Photo (optional)<input id="memoryPhoto" type="file" accept="image/*"></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelMemory">Cancel</button><button class="primary" type="submit">Save memory</button></div>
+    </form>
+  </dialog>
+
+  <footer>Made for your Berlin adventures <span>✳</span> Your journal is saved in this browser.</footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
